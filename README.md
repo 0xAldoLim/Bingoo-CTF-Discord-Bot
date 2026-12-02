@@ -1,168 +1,96 @@
-# 🎯 Bingoo — CTF Event Manager Discord Bot
+# Bingoo: CTF Event Manager for Discord
 
-> A Discord bot built for CTF teams to manage, track, and review Capture The Flag events — all from within your server.
+Bingoo is a Discord bot that keeps a CTF team organised. Add upcoming competitions, get reminded before they start, record your placements afterwards and see your team's history, all without leaving your server.
 
----
+## What it does
 
-## 🚀 Features
+- **Plan events**: add, edit and delete CTF events with slash commands, including dates, format, prizes and the event website.
+- **Import from CTFtime**: pull competitions happening in the next 30 days straight from CTFtime.
+- **See what is next**: list upcoming events with live status tags (Upcoming, Starting soon, Live now) or show only the nearest one.
+- **Get reminded**: automatic pings 24 hours, 1 hour, 10 minutes and 5 minutes before an event starts, when it goes live, and 1 hour and 30 minutes before it ends.
+- **Keep a record**: completed events move to a history with your placement, and `/stats` summarises your team's results.
+- **Export**: download active, completed or all events as CSV.
 
-- 📅 Add, edit, and delete CTF events with slash commands
-- ⏭️ Quickly view the nearest upcoming event
-- 🔴 Live status tags (Upcoming / Starting Soon / Live Now)
-- 🏆 Auto-complete past events and track placement rankings
-- 🌐 Pull upcoming CTFs directly from CTFtime
-- 🔔 Automatic reminders at 24h, 1h, 10m, 5m before start, when LIVE, and 1h/30m before end (requires 24/7 hosting)
-- 📤 Export events to CSV for record-keeping
-- 📊 Team statistics dashboard
-- 📄 Paginated embeds for large event lists
-- 🕐 All timestamps displayed in MYT (UTC+8)
-- 🔗 CTF website URL support on all events
-- 👤 User info lookup
-- 🗄️ Lightweight SQLite database with auto-migration
+All times are shown in Malaysia Time (UTC+8).
 
----
+## Commands
 
-## 🛠️ Tech Stack
+### Events
 
-- Python 3.10+
-- discord.py
-- aiosqlite
-- aiohttp
-- python-dotenv
-
----
-
-## 📦 Installation
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/0xAldoLim/Bingoo-CTF-Discord-Bot.git
-cd Bingoo-CTF-Discord-Bot
-```
-
-2. Create and activate virtual environment:
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-```
-
-3. Install dependencies:
-
-```bash
-pip install discord.py aiosqlite aiohttp python-dotenv
-```
-
----
-
-## ⚙️ Configuration
-
-Create a `.env` file in the root directory:
-
-```
-TOKEN=your_discord_bot_token_here
-```
-
-> ⚠️ Never expose your token publicly.
-
-**Optional — Event Reminders:**
-
-To enable automatic reminders, set `REMINDER_CHANNEL_ID` in the bot script to the channel ID where you want pings sent. This requires the bot to be running 24/7 (see Hosting below).
-
----
-
-## ▶️ Running the Bot
-
-```bash
-python ctf_event_manager_bot.py
-```
-
----
-
-## 🤖 Commands
-
-### Event Management
-
-| Command | Description |
-|---------|-------------|
-| `/add_event` | Add a new CTF event (name, dates, mode, prizes, URL) |
-| `/edit_event` | Edit an existing event's details |
-| `/list_events` | List all active/upcoming events with pagination |
+| Command | What it does |
+| --- | --- |
+| `/add_event` | Add a CTF event: name, dates, format, prizes and URL |
+| `/edit_event` | Change an existing event |
+| `/list_events` | List active and upcoming events, page by page |
 | `/upcoming` | Show the nearest upcoming event in detail |
-| `/complete_event` | Manually mark an event as completed |
-| `/completed` | View all completed events with placements |
-| `/edit_completed` | Add or update placement rank on a completed event |
-| `/delete_event` | Delete a single event or clear all completed events |
+| `/complete_event` | Mark an event as finished |
+| `/completed` | List finished events with placements |
+| `/edit_completed` | Add or change the placement for a finished event |
+| `/delete_event` | Delete one event, or clear all finished events |
 
-### Tools & Integrations
+### Tools
 
-| Command | Description |
-|---------|-------------|
-| `/ctftime` | Pull upcoming CTFs from CTFtime (next 30 days) |
-| `/export` | Export active, completed, or all events to CSV |
-| `/stats` | View team CTF statistics and leaderboard |
+| Command | What it does |
+| --- | --- |
+| `/ctftime` | Import upcoming CTFs from CTFtime |
+| `/export` | Export events to CSV |
+| `/stats` | Show team statistics and placements |
 
 ### Utility
 
-| Command | Description |
-|---------|-------------|
-| `/ping` | Check if bot is online and see latency |
-| `/whoami` | Show your user info, roles, and join date |
-| `/date` | Show current date and time in MYT |
-| `/help` | Show all available commands |
+| Command | What it does |
+| --- | --- |
+| `/ping` | Check the bot is online and see its latency |
+| `/whoami` | Show your Discord user info and roles |
+| `/date` | Show the current date and time in Malaysia Time |
+| `/help` | List every command |
 
----
+## Set it up
 
-## 📁 Project Structure
+You need Python 3.10 or later and a Discord bot application. Create one in the [Discord Developer Portal](https://discord.com/developers/applications), copy its token and invite it to your server with the `applications.commands` and `bot` scopes.
 
-```
-.
-├── ctf_event_manager_bot.py
-├── events.db
-├── .env
-├── .gitignore
-└── README.md
-```
+1. Clone the repository and install the dependencies:
 
----
+   ```bash
+   git clone https://github.com/0xAldoLim/Bingoo-CTF-Discord-Bot.git
+   cd Bingoo-CTF-Discord-Bot
+   python -m venv .venv
+   .venv\Scripts\activate        # on macOS or Linux: source .venv/bin/activate
+   pip install discord.py aiosqlite aiohttp python-dotenv
+   ```
 
-## 🔐 Security
+2. Create a `.env` file next to the bot script:
 
-- Tokens are stored in `.env`
-- `.env` is excluded via `.gitignore`
-- Do not commit secrets to GitHub
+   ```
+   TOKEN=your_discord_bot_token
+   ```
 
----
+   Keep this file private. It is already excluded from Git.
 
-## 🖥️ Hosting (for Reminders)
+3. To receive reminders, set `REMINDER_CHANNEL_ID` near the top of `ctf_event_manager_bot.py` to the ID of the channel that should get the pings.
 
-The event reminder feature requires the bot to run 24/7. Free options include:
+4. Start the bot:
 
-- **Oracle Cloud Free Tier** — free forever VM (recommended)
-- **Google Cloud Free Tier** — free e2-micro VM
-- **Railway.app** — free tier with monthly hours
+   ```bash
+   python ctf_event_manager_bot.py
+   ```
 
-Without 24/7 hosting, all features work normally except automatic reminder pings. The `/list_events` command still shows ⚠️ warnings for events starting within 24h.
+Events are stored in a local SQLite database (`events.db`), created and upgraded automatically on first run.
 
----
+## Hosting
 
-## 📌 Future Improvements
+Every command works whenever the bot is running. Reminders, though, are only sent while it is online, so for reliable pings run it on a machine that stays on, such as a small cloud VM (Oracle Cloud and Google Cloud both have free tiers).
 
-- Multi-server support
-- Role-based permissions for event management
-- Web dashboard interface
+## Built with
 
----
+Python, discord.py, aiosqlite, aiohttp and python-dotenv.
 
-## 👤 Author
+## Roadmap
 
-**Aldo Lim Saputra**
-Cybersecurity Student @ APU
-CTF Player & Developer
+- Support for several servers at once
+- Role-based permissions for managing events
+- A web dashboard
 
----
+## Author
 
-## ⭐ Support
-
-If you find this useful, consider giving the repository a star!
+Built by Aldo Lim Saputra, Cyber Security student at Asia Pacific University and CTF player.
